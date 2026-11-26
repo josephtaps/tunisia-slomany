@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Prédictor TUNISIA AI HUB</title>
+    
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700&display=swap" rel="stylesheet">
+    
+    <style>
+        body {
+            font-family: 'Cairo', sans-serif;
+        }
+        .title-glow {
+            /* Свечение в цветах флага Туниса (красный и белый) */
+            text-shadow: 0 0 12px rgba(231, 0, 19, 0.25), 0 0 20px rgba(231, 0, 19, 0.15);
+        }
+        .game-btn {
+            border: 2px solid transparent;
+            transition: all 0.3s ease;
+        }
+        .active-game-btn {
+            background-color: #E70013; /* Tunisian Red */
+            color: white;
+            border-color: #b8000f;
+            box-shadow: 0 4px 6px -1px rgba(231, 0, 19, 0.25);
+        }
+        .controls-hidden {
+            opacity: 0.4;
+            pointer-events: none;
+            transition: opacity 0.5s ease-in-out;
+        }
+    </style>
+</head>
+<body class="bg-gray-100 text-gray-800 flex items-center justify-center min-h-screen p-4">
+    <div class="w-full max-w-md bg-white rounded-2xl shadow-xl p-8 border border-gray-200">
+        
+        <!-- Заголовок -->
+        <div class="text-center mb-6">
+            <h1 class="text-3xl font-bold">
+                <span class="title-glow">
+                    <!-- Цвета флага Туниса -->
+                    <span style="color: #E70013;">TUNI</span><span class="bg-red-600 text-white px-1.5 rounded-md mx-0.5">SIA</span>
+                </span>
+                <span class="text-gray-700"> AI HUB</span>
+            </h1>
+        </div>
+        
+        <!-- Поле для ID и ошибка -->
+        <div class="mb-6 space-y-3">
+            <p class="text-gray-500 text-sm text-center font-medium">أدخل معرّف اللاعب (ID) الخاص بك للبدء / Entrez votre ID</p>
+            <input id="player-id-input" type="text" placeholder="ID de joueur / معرّف اللعبة" class="w-full bg-gray-50 border border-gray-300 text-gray-800 rounded-lg px-4 py-3 focus:outline-none focus:ring-2 focus:ring-red-600 focus:border-transparent text-right transition-all">
+            <button id="connect-btn" class="w-full bg-red-600 hover:bg-red-700 text-white font-bold py-3 px-6 rounded-lg transition-all duration-300 shadow-md">
+                Connexion / اتصال
+            </button>
+            <p id="error-message" class="text-red-600 text-center text-sm pt-2 font-medium hidden"></p>
+            
+            <!-- Кнопки действий, появляются при ошибке -->
+            <div id="action-buttons" class="pt-2 grid grid-cols-1 sm:grid-cols-2 gap-4 hidden">
+                <a href="https://t.me/aymendridibot" target="_blank" rel="noopener noreferrer" class="w-full bg-blue-500 hover:bg-blue-600 text-white font-bold py-3 px-4 rounded-lg transition-colors duration-300 text-center flex items-center justify-center gap-2 shadow-sm">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" fill="currentColor" class="bi bi-telegram" viewBox="0 0 16 16"><path d="M16 8A8 8 0 1 1 0 8a8 8 0 0 1 16 0zM8.287 5.906c-.778.324-2.334.994-4.666 2.01-.378.15-.577.298-.595.442-.03.243.275.339.69.47l.175.055c.408.133.958.288 1.243.294.26.006.549-.1.868-.32 2.179-1.471 3.304-2.214 3.374-2.23.05-.012.12-.026.166.016.047.041.042.12.037.141-.03.129-1.227 1.241-1.846 1.817-.193.18-.33.307-.358.336a8.154 8.154 0 0 1-.188.186c-.38.366-.664.64.015 1.088.327.216.589.393.85.571.284.194.568.387.936.629.093.06.183.125.27.187.331.226.63.42.996.635.62.395.86.205.975-.258a1.06 1.06 0 0 0 .117-.517c.07-.414.159-1.185.159-1.185s.012-.11.117-.375c.05-.13.11-.253.185-.344l.016-.02c.16-.245.4-.557.4-.557s.078-.08.18-.184c.101-.104.18-.184.18-.184s.078-.08.114-.133c.038-.053.075-.104.11-.16B.03 8.35 15.22 4.223.865 3.312c-.775-.45-1.48-.18-1.76.193s-.255.935-.255.935l-3.328 3.328c-.283.283-.56.565-.56.565s-.182.173-.32.32c-.138.147-.286.295-.286.295l-1.05 1.05c-.282.282-.563.565-.563.565s-.182.173-.32.32c-.137.146-.285.294-.285.294l-2.078 2.078c-.282.282-.563.565-.563.565s-.182.173-.32.32c-.137.146-.285.294-.285.294l-2.078 2.078c-.282.282-.563.565-.563.565s-.182.173-.32.32c-.137.146-.285.294-.285.294L8.287 5.906z"/></svg>
+                    <span>Contact / تواصل</span>
+                </a>
+                <a href="https://reffpa.com/L?tag=d_4047325m_14381c_&site=4047325&ad=14381&r=registration" target="_blank" rel="noopener noreferrer" class="w-full bg-green-600 hover:bg-green-700 text-white font-bold py-3 px-4 rounded-lg transition-colors duration-300 text-center flex items-center justify-center gap-2 shadow-sm">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" fill="currentColor" class="bi bi-wallet2" viewBox="0 0 16 16"><path d="M12.136.326A1.5 1.5 0 0 1 14 1.78V3h.5A1.5 1.5 0 0 1 16 4.5v7a1.5 1.5 0 0 1-1.5 1.5h-13A1.5 1.5 0 0 1 0 11.5v-7A1.5 1.5 0 0 1 1.5 3H2V1.78a1.5 1.5 0 0 1 1.864-1.454l1.714.286a.5.5 0 0 1 .42.495V3h4.5V1.78a.5.5 0 0 1 .42-.495l1.714-.286zM1 4.5a.5.5 0 0 0-.5.5v7a.5.5 0 0 0 .5.5h14a.5.5 0 0 0 .5-.5v-7a.5.5 0 0 0-.5-.5H1z"/><path d="M13 5.5a.5.5 0 0 1 .5.5v3a.5.5 0 0 1-1 0v-3a.5.5 0 0 1 .5-.5z"/></svg>
+                    <span>Recharger / شحن</span>
+                </a>
+            </div>
+        </div>
+
+        <!-- Основной, но неактивный интерфейс -->
+        <div class="controls-hidden">
+            <!-- Выбор игры -->
+            <div class="mb-6">
+                <h2 class="text-lg font-bold mb-3 text-gray-700">الألعاب / Les Jeux :</h2>
+                <div class="grid grid-cols-2 gap-4">
+                    <button class="game-btn active-game-btn flex items-center justify-center gap-2 w-full py-3 px-2 bg-gray-100 hover:bg-gray-200 text-gray-800 rounded-lg font-semibold">
+                        ✈️ Aviator
+                    </button>
+                    <button class="game-btn flex items-center justify-center gap-2 w-full py-3 px-2 bg-gray-100 hover:bg-gray-200 text-gray-800 rounded-lg font-semibold">
+                        💣 Mines
+                    </button>
+                    <button class="game-btn flex items-center justify-center gap-2 w-full py-3 px-2 bg-gray-100 hover:bg-gray-200 text-gray-800 rounded-lg font-semibold">
+                        ⚽ Penalty
+                    </button>
+                    <button class="game-btn flex items-center justify-center gap-2 w-full py-3 px-2 bg-gray-100 hover:bg-gray-200 text-gray-800 rounded-lg font-semibold">
+                        🍏 Apple of Fortune
+                    </button>
+                </div>
+            </div>
+
+            <!-- Область для вывода сигнала -->
+            <div class="bg-gray-50 min-h-[260px] rounded-lg p-6 flex items-center justify-center text-center border-2 border-dashed border-gray-300">
+                <p class="text-gray-500 text-lg font-medium">في انتظار الإشارة... / En attente du signal...</p>
+            </div>
+
+            <!-- Кнопка генерации -->
+            <div class="mt-8">
+                <button class="w-full bg-gray-800 text-white font-bold py-5 px-6 rounded-xl shadow-lg uppercase tracking-wider hover:bg-gray-900 transition-colors">
+                    احصل على الإشارة / Signal
+                </button>
+            </div>
+        </div>
+
+        <!-- Копирайт -->
+        <div class="mt-8 text-center">
+            <p class="text-xs text-gray-400 font-medium">
+                &copy; 2026 TUNISIA AI HUB. Tous droits réservés.
+            </p>
+        </div>
+    </div>
+
+    <script>
+        const playerIdInput = document.getElementById('player-id-input');
+        const connectBtn = document.getElementById('connect-btn');
+        const errorMessage = document.getElementById('error-message');
+        const actionButtons = document.getElementById('action-buttons');
+
+        connectBtn.addEventListener('click', () => {
+            const playerId = playerIdInput.value.trim();
+            const isNumeric = /^\d+$/.test(playerId);
+
+            // Скрываем сообщения и кнопки при новой проверке
+            errorMessage.classList.add('hidden');
+            actionButtons.classList.add('hidden');
+
+            // Продвинутая проверка ID
+            if (!isNumeric || playerId.length < 10 || playerId.length > 13) {
+                errorMessage.textContent = 'معرّف اللاعب غير صحيح. يرجى إدخال من 10 إلى 13 رقماً. / ID incorrect.';
+                errorMessage.classList.remove('hidden');
+                return;
+            }
+
+            connectBtn.disabled = true;
+            connectBtn.textContent = 'Vérification... / جاري التحقق';
+
+            setTimeout(() => {
+                errorMessage.textContent = 'رصيدك غير كافٍ. يرجى شحن حسابك لتفعيل البوت. / Solde insuffisant.';
+                errorMessage.classList.remove('hidden');
+                actionButtons.classList.remove('hidden'); // Показываем кнопки вместе с ошибкой
+
+                connectBtn.disabled = false;
+                connectBtn.textContent = 'Connexion / اتصال';
+            }, 1500);
+        });
+    </script>
+</body>
+</html>
